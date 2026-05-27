@@ -1,0 +1,55 @@
+PLINK v1.90b6.21 64-bit (19 Oct 2020)
+Options in effect:
+  --allow-extra-chr
+  --bfile /home/lujun/pipeline/snp/v1.0/script/gwas/hapmap3
+  --indep-pairwise 50 10 0.2
+  --out /home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned
+
+Hostname: Mserver
+Working directory: /home/lujun/pipeline/snp/v1.0/script/gwas
+Start time: Fri Apr 17 11:00:56 2026
+
+Random number seed: 1776394856
+1031890 MB RAM detected; reserving 515945 MB for main workspace.
+13928 variants loaded from .bim file.
+324 people (157 males, 167 females) loaded from .fam.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 324 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Warning: 26 het. haploid genotypes present (see
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned.hh ); many
+commands treat these as missing.
+Total genotyping rate is 0.997364.
+13928 variants and 324 people pass filters and QC.
+Note: No phenotypes present.
+Pruned 122 variants from chromosome 1, leaving 982.
+Pruned 127 variants from chromosome 2, leaving 1044.
+Pruned 102 variants from chromosome 3, leaving 860.
+Pruned 105 variants from chromosome 4, leaving 822.
+Pruned 66 variants from chromosome 5, leaving 803.
+Pruned 60 variants from chromosome 6, leaving 767.
+Pruned 63 variants from chromosome 7, leaving 699.
+Pruned 88 variants from chromosome 8, leaving 615.
+Pruned 52 variants from chromosome 9, leaving 518.
+Pruned 53 variants from chromosome 10, leaving 592.
+Pruned 65 variants from chromosome 11, leaving 583.
+Pruned 53 variants from chromosome 12, leaving 593.
+Pruned 22 variants from chromosome 13, leaving 452.
+Pruned 41 variants from chromosome 14, leaving 392.
+Pruned 69 variants from chromosome 15, leaving 325.
+Pruned 53 variants from chromosome 16, leaving 329.
+Pruned 59 variants from chromosome 17, leaving 325.
+Pruned 22 variants from chromosome 18, leaving 348.
+Pruned 19 variants from chromosome 19, leaving 256.
+Pruned 18 variants from chromosome 20, leaving 277.
+Pruned 6 variants from chromosome 21, leaving 163.
+Pruned 19 variants from chromosome 22, leaving 149.
+Pruned 183 variants from chromosome 23, leaving 539.
+Pruned 12 variants from chromosome 25, leaving 15.
+Pruned 0 variants from chromosome 26, leaving 1.
+Pruning complete.  1479 of 13928 variants removed.
+Marker lists written to
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned.prune.in and
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned.prune.out .
+
+End time: Fri Apr 17 11:00:56 2026

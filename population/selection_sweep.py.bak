@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+import argparse
+import os
+import subprocess
+import sys
+
+# ==============================================================================
+# 全局配置文件路径
+CONF_FILE = "/home/lujun/pipeline/snp/v1.0/script/software.conf"
+# ==============================================================================
+
+def parse_args():
+    parser = argparse.ArgumentParser(description='选择消除定向扫描: Fst + Pi + Tajima\'s D (外部 Merge 工具版)')
+
+    parser.add_argument('-i', '--input_vcf', required=True, help='输入的纯 SNP VCF 文件 (.vcf.gz)')
+    parser.add_argument('-g', '--group_file', required=True, help='分组文件 (两列: 样本名 分组名)')
+    parser.add_argument('-c', '--compare_file', required=True, help='比较配置文件 (两列: 驯化群体[Pop1]  自然群体[Pop2])')
+    parser.add_argument('-o', '--outdir', required=True, help='输出目录')
+    parser.add_argument('-p', '--prefix', default='sweep', help='输出文件前缀')
+
+    # 窗口参数
+    parser.add_argument('-w', '--window', type=int, default=50000, help='滑动窗口大小 (默认: 50kb)')
+    parser.add_argument('-s', '--step', type=int, default=10000, help='滑动步长 (默认: 10kb)')
+
+    parser.add_argument('--run', type=int, choices=[0,1], default=1, help='0=生成脚本, 1=直接执行')
+    parser.add_argument('-b', '--bash_script', default='run_selection.sh', help='生成的 Bash 脚本名')
+    return parser.parse_args()
+
+def load_software_config(conf_path):
+    software_paths = {}
+    if os.path.exists(conf_path):
+        with open(conf_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#'): continue
+                parts = line.split('\t')
+                if len(parts) >= 2: software_paths[parts[0].strip()] = parts[1].strip()
+    return software_paths
+
+def parse_groups(group_file, outdir):
+    """解析分组文件，返回群体名列表并生成临时名单文件"""
+    groups = {}
+    with open(group_file, 'r', encoding='utf-8') as f:
+        for line in f:
+            parts = line.strip().split()
+            if len(parts) < 2: continue
+            sample, group = parts[0], parts[1]
+            if group not in groups: groups[group] = []
+            groups[group].append(sample)
+    
+    group_paths = {}
+    for g_name, samples in groups.items():
+        list_path = os.path.join(outdir, f"{g_name}.list")
+        with open(list_path, 'w') as lf:
+            lf.write("\n".join(samples) + "\n")
+        group_paths[g_name] = list_path
+    return groups.keys(), group_paths
+
+def parse_comparisons(compare_file):
+    """解析比较配置文件，返回 (驯化组, 自然组) 的列表"""
+    pairs = []
+    with open(compare_file, 'r', encoding='utf-8') as f:
+        for line in f:
+            parts = line.strip().split()
+            if len(parts) >= 2:
+                pairs.append((parts[0], parts[1]))
+    return pairs
+
+def main():
+    args = parse_args()
+    os.makedirs(args.outdir, exist_ok=True)
+    software_paths = load_software_config(CONF_FILE)
+    
+    # 获取软件路径
+    vcftools = software_paths.get('vcftools', 'vcftools')
+    python_exe = software_paths.get('python', sys.executable)
+    # ������ 直接从配置文件中读取你单独保存的 merge 脚本
+    merge_py = software_paths.get('merge_sweep_results.py', 'merge_sweep_results.py')
+
+    # 解析文件
+    all_groups, group_paths = parse_groups(args.group_file, args.outdir)
+    pairs = parse_comparisons(args.compare_file)
+    
+    if not pairs:
+        sys.exit("❌ 错误: 比较配置文件为空或格式不正确！")
+
+    # 提取本次任务涉及到的所有去重群体
+    unique_pops = set()
+    for dom, wild in pairs:
+        unique_pops.add(dom)
+        unique_pops.add(wild)
+
+    # 检查群体是否都在分组文件里
+    for p in unique_pops:
+        if p not in all_groups:
+            sys.exit(f"❌ 错误: 比较文件中的群体 [{p}] 在 group 文件中找不到！")
+
+    print(f"������ 解析到 {len(pairs)} 组确定的比对方向。将依次执行...")
+
+    cmds = []
+
+    # ================= Step 1: 为每个涉及到的群体单独计算 Pi 和 Tajima's D =================
+    pi_files = {}
+    taj_files = {}
+    for g in unique_pops:
+        pi_out = os.path.join(args.outdir, f"{args.prefix}_{g}_pi")
+        taj_out = os.path.join(args.outdir, f"{args.prefix}_{g}_tajima")
+        pi_files[g] = f"{pi_out}.windowed.pi"
+        taj_files[g] = f"{taj_out}.Tajima.D"
+        
+        cmds.append({
+            "desc": f"计算 [{g}] 群体的核苷酸多样性 (Pi)",
+            "cmd": [vcftools, "--gzvcf", args.input_vcf, "--keep", group_paths[g],
+                    "--window-pi", str(args.window), "--window-pi-step", str(args.step),
+                    "--out", pi_out]
+        })
+        
+        cmds.append({
+            "desc": f"计算 [{g}] 群体的 Tajima's D (非滑动窗口)",
+            "cmd": [vcftools, "--gzvcf", args.input_vcf, "--keep", group_paths[g],
+                    "--TajimaD", str(args.window), "--out", taj_out]
+        })
+
+    # ================= Step 2: 依据 compare_file 循环计算 Fst 并调用外部工具合并 =================
+    for dom, wild in pairs:
+        fst_out = os.path.join(args.outdir, f"{args.prefix}_{dom}_vs_{wild}_fst")
+        final_out = os.path.join(args.outdir, f"Final_Sweep_{dom}_vs_{wild}.txt")
+        fst_file = f"{fst_out}.windowed.weir.fst"
+        
+        # A. 计算 Fst
+        cmds.append({
+            "desc": f"计算定向分化 Fst : [驯化组: {dom}] vs [自然组: {wild}]",
+            "cmd": [vcftools, "--gzvcf", args.input_vcf, 
+                    "--weir-fst-pop", group_paths[dom], "--weir-fst-pop", group_paths[wild],
+                    "--fst-window-size", str(args.window), "--fst-window-step", str(args.step),
+                    "--out", fst_out]
+        })
+
+        # B. 调用你单独保存的外部合并工具
+        merge_cmd = [
+            python_exe, merge_py,
+            fst_file, pi_files[dom], pi_files[wild], taj_files[dom], taj_files[wild], final_out
+        ]
+        cmds.append({
+            "desc": f"五维数据对齐合并 (调用外部工具) -> {os.path.basename(final_out)}",
+            "cmd": merge_cmd
+        })
+
+    # ================= 执行模块 =================
+    if args.run == 0:
+        with open(args.bash_script, 'w', encoding='utf-8') as f:
+            f.write("#!/bin/bash\nset -e\n\n")
+            for step in cmds:
+                f.write(f"echo \"=> {step['desc']}\"\n")
+                if step.get("is_shell"): f.write(step['cmd'] + "\n\n")
+                else: f.write(" ".join([f'"{p}"' if " " in p else p for p in step['cmd']]) + "\n\n")
+        os.chmod(args.bash_script, 0o755)
+        print(f"✅ 定向批量脚本已生成：{args.bash_script}")
+    else:
+        for step in cmds:
+            print(f"\n=> {step['desc']}")
+            if step.get("is_shell"): subprocess.run(step['cmd'], shell=True, check=True)
+            else: subprocess.run(step['cmd'], check=True)
+        print(f"\n������ 定向选择消除分析完成！所有 Final_Sweep 结果文件已保存在: {args.outdir}")
+
+if __name__ == '__main__':
+    main()
+

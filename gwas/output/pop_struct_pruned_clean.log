@@ -1,0 +1,33 @@
+PLINK v1.90b6.21 64-bit (19 Oct 2020)
+Options in effect:
+  --allow-extra-chr
+  --bfile /home/lujun/pipeline/snp/v1.0/script/gwas/hapmap3
+  --extract /home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned.prune.in
+  --make-bed
+  --out /home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned_clean
+
+Hostname: Mserver
+Working directory: /home/lujun/pipeline/snp/v1.0/script/gwas
+Start time: Fri Apr 17 11:00:56 2026
+
+Random number seed: 1776394856
+1031890 MB RAM detected; reserving 515945 MB for main workspace.
+13928 variants loaded from .bim file.
+324 people (157 males, 167 females) loaded from .fam.
+--extract: 12449 variants remaining.
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 324 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Warning: 19 het. haploid genotypes present (see
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned_clean.hh );
+many commands treat these as missing.
+Total genotyping rate is 0.997395.
+12449 variants and 324 people pass filters and QC.
+Note: No phenotypes present.
+--make-bed to
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned_clean.bed +
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned_clean.bim +
+/home/lujun/pipeline/snp/v1.0/script/gwas/output/pop_struct_pruned_clean.fam
+... done.
+
+End time: Fri Apr 17 11:00:56 2026

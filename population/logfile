@@ -1,0 +1,6 @@
+norm --xpnsl --files /data/lujun/project/gwas/test/4.Population/3.haplotype/sweep_H_vs_L_XPNSL_merged.out --bins 100 
+
+
+Total loci: 5341125
+num	mean	variance
+5337764	0.000402751	0.00424396

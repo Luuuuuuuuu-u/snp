@@ -1,0 +1,302 @@
+*************************************
+*                SNeP               *
+*               v1.11               *
+*      mario.barbato@unicatt.it     *
+*************************************
+
+Thu Apr 23 20:28:32 2026
+
+Parsing loci for MAF <0.05...done.
+Loci excluded for MAF < 0.05 or missing data: 305201
+Setting seed to: 3157640749
+
+Selected options:
+-ped /data/lujun/project/gwas/test/4.GWAS/1.population/result_L_ped.ped
+-out /data/lujun/project/gwas/test/4.GWAS/1.population/result_L_Ne
+-threads 8
+
+Number of Chromosomes detected: 30
+
+
+* Analysing chromosome 1
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 345671
+Number of loci removed: 245671
+
+Number of SNP pairs to parse: 261214027
+
+SNP pairs included in the analysis: 146364942
+
+
+* Analysing chromosome 2
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 268237
+Number of loci removed: 168237
+
+Number of SNP pairs to parse: 301968594
+
+SNP pairs included in the analysis: 170924410
+
+
+* Analysing chromosome 3
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 246898
+Number of loci removed: 146898
+
+Number of SNP pairs to parse: 342314883
+
+SNP pairs included in the analysis: 170752168
+
+
+* Analysing chromosome 4
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 246687
+Number of loci removed: 146687
+
+Number of SNP pairs to parse: 332589140
+
+SNP pairs included in the analysis: 174491970
+
+
+* Analysing chromosome 5
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 237064
+Number of loci removed: 137064
+
+Number of SNP pairs to parse: 345119175
+
+SNP pairs included in the analysis: 180211259
+
+
+* Analysing chromosome 6
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 272033
+Number of loci removed: 172033
+
+Number of SNP pairs to parse: 341528065
+
+SNP pairs included in the analysis: 197014290
+
+
+* Analysing chromosome 7
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 222187
+Number of loci removed: 122187
+
+Number of SNP pairs to parse: 373997599
+
+SNP pairs included in the analysis: 209032199
+
+
+* Analysing chromosome 8
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 233191
+Number of loci removed: 133191
+
+Number of SNP pairs to parse: 354936361
+
+SNP pairs included in the analysis: 197415046
+
+
+* Analysing chromosome 9
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 174247
+Number of loci removed: 74247
+
+Number of SNP pairs to parse: 447567792
+
+SNP pairs included in the analysis: 247736391
+
+
+* Analysing chromosome 10
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 202608
+Number of loci removed: 102608
+
+Number of SNP pairs to parse: 413388764
+
+SNP pairs included in the analysis: 215021856
+
+
+* Analysing chromosome 11
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 192648
+Number of loci removed: 92648
+
+Number of SNP pairs to parse: 381160697
+
+SNP pairs included in the analysis: 199522066
+
+
+* Analysing chromosome 12
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 185666
+Number of loci removed: 85666
+
+Number of SNP pairs to parse: 460012734
+
+SNP pairs included in the analysis: 258107865
+
+
+* Analysing chromosome 13
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 146692
+Number of loci removed: 46692
+
+Number of SNP pairs to parse: 472701283
+
+SNP pairs included in the analysis: 255822093
+
+
+* Analysing chromosome 14
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 192907
+Number of loci removed: 92907
+
+Number of SNP pairs to parse: 446502881
+
+SNP pairs included in the analysis: 235235898
+
+
+* Analysing chromosome 15
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 190629
+Number of loci removed: 90629
+
+Number of SNP pairs to parse: 502620468
+
+SNP pairs included in the analysis: 254812656
+
+
+* Analysing chromosome 16
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 164071
+Number of loci removed: 64071
+
+Number of SNP pairs to parse: 529085454
+
+SNP pairs included in the analysis: 290402953
+
+
+* Analysing chromosome 17
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 143594
+Number of loci removed: 43594
+
+Number of SNP pairs to parse: 560234768
+
+SNP pairs included in the analysis: 297273987
+
+
+* Analysing chromosome 18
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 126157
+Number of loci removed: 26157
+
+Number of SNP pairs to parse: 624926522
+
+SNP pairs included in the analysis: 296223521
+
+
+* Analysing chromosome 19
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 103089
+Number of loci removed: 3089
+
+Number of SNP pairs to parse: 695990341
+
+SNP pairs included in the analysis: 407471903
+
+
+* Analysing chromosome 20
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 158030
+Number of loci removed: 58030
+
+Number of SNP pairs to parse: 550058778
+
+SNP pairs included in the analysis: 295456538
+
+
+* Analysing chromosome 21
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 138796
+Number of loci removed: 38796
+
+Number of SNP pairs to parse: 589258116
+
+SNP pairs included in the analysis: 320819473
+
+
+* Analysing chromosome 22
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 106293
+Number of loci removed: 6293
+
+Number of SNP pairs to parse: 663517467
+
+SNP pairs included in the analysis: 381352061
+
+
+* Analysing chromosome 23
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 111220
+Number of loci removed: 11220
+
+Number of SNP pairs to parse: 886000974
+
+SNP pairs included in the analysis: 446195354
+
+
+* Analysing chromosome 24
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 130901
+Number of loci removed: 30901
+
+Number of SNP pairs to parse: 627406935
+
+SNP pairs included in the analysis: 333124733
+
+
+* Analysing chromosome 25
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 75877
+Number of loci removed: 0
+
+Number of SNP pairs to parse: 539238002
+
+SNP pairs included in the analysis: 293659382
+
+
+* Analysing chromosome 26
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 115115
+Number of loci removed: 15115
+
+Number of SNP pairs to parse: 788860546
+
+SNP pairs included in the analysis: 439918145
+
+
+* Analysing chromosome 27
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 93317
+Number of loci removed: 0
+
+Number of SNP pairs to parse: 727157136
+
+SNP pairs included in the analysis: 378072065
+
+
+* Analysing chromosome 28
+Parsing loci for maxSNP: 100000...done.
+Number of loci prior thinning: 98376
+Number of loci removed: 0
+
+Number of SNP pairs to parse: 850132847
+
+SNP pairs included in the analysis: 480176774
+
+
+* Analysing chromosome 29
+A problem occurred parsing the .map file.
